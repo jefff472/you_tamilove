@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi Tamara</title>
+  <style>
+    :root{
+      --bg1:#fff7fb;
+      --bg2:#f3fbff;
+      --card:#ffffff;
+      --ink:#2b2b2b;
+      --muted:#6b6b6b;
+      --accent:#d65a5a;
+      --accent2:#6aaed6;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(900px 500px at 15% 10%, var(--bg2), transparent 60%),
+                  radial-gradient(900px 500px at 85% 20%, var(--bg1), transparent 60%),
+                  #ffffff;
+      display:flex;
+      justify-content:center;
+      padding:22px 14px;
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      width:min(760px, 100%);
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:10px 12px;
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:14px;
+      background:rgba(255,255,255,.7);
+      backdrop-filter: blur(6px);
+    }
+    .tag{
+      font-size:.9rem;
+      color:var(--muted);
+    }
+    .stamp{
+      font-size:.95rem;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px dashed rgba(0,0,0,.18);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .card{
+      position:relative;
+      background:var(--card);
+      border:1px solid rgba(0,0,0,.07);
+      border-radius:18px;
+      padding:18px 16px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.08);
+      overflow:hidden;
+    }
+
+    /* Flores (tulipanes y lirios con emoji, discreto) */
+    .flower{
+      position:absolute;
+      font-size:48px;
+      opacity:.12;
+      user-select:none;
+      filter: blur(.2px);
+      transform: rotate(-12deg);
+      pointer-events:none;
+    }
+    .f1{top:-10px; left:-6px;}
+    .f2{top:-8px; right:-10px; transform: rotate(14deg);}
+    .f3{bottom:-14px; left:10px; transform: rotate(9deg);}
+    .f4{bottom:-16px; right:8px; transform: rotate(-10deg);}
+
+    h1{
+      margin:0 0 8px 0;
+      font-size:1.35rem;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0 0 14px 0;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:1rem;
+    }
+
+    .screen{
+      border-radius:14px;
+      border:1px solid rgba(0,0,0,.08);
+      padding:14px 12px;
+      background:
+        linear-gradient(#fbfbfb 1px, transparent 1px);
+      background-size:100% 30px;
+      min-height:220px;
+    }
+
+    .typing{
+      white-space:pre-wrap;
+      line-height:30px;
+      font-size:1.08rem;   /* Texto más grande */
+      color:#2a2a2a;
+    }
+
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    button{
+      border:0;
+      border-radius:999px;
+      padding:10px 14px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:1rem;
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+    }
+    button:active{transform:scale(.98)}
+    .primary{
+      background: linear-gradient(135deg, var(--accent), #ff8a8a);
+      color:white;
+      box-shadow: 0 10px 25px rgba(214,90,90,.22);
+    }
+    .ghost{
+      background: rgba(0,0,0,.04);
+      color: #333;
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .tiny{
+      font-size:.95rem;
+      padding:9px 12px;
+    }
+
+    .note{
+      margin:0;
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.5;
+    }
+
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:.9rem;
+      padding:10px 0 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="tag">Para cuando tengas un ratito en tu guardia.</div>
+      <div class="stamp" id="stamp">📌 “Abrir cuando estés cansadita”</div>
+    </div>
+
+    <div class="card">
+      <div class="flower f1">🌷</div>
+      <div class="flower f2">🪷</div>
+      <div class="flower f3">🪷</div>
+      <div class="flower f4">🌷</div>
+
+      <h1 id="title">Archivo: “Cosas que no digo en 10 segundos”</h1>
+      <p class="sub" id="subtitle">
+        No es una carta larga de relleno. Es un lugarcito para ti, con palabras que mi corazon sienten por ti.
+      </p>
+
+      <div class="screen">
+        <div class="typing" id="text"></div>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="btnStart" onclick="start()">Leer (con música 🎵)</button>
+        <button class="ghost tiny" onclick="next()">Siguiente parte</button>
+        <button class="ghost tiny" onclick="replay()">Repetir</button>
+        <button class="ghost tiny" onclick="unlock()">Última promesa</button>
+      </div>
+
+      <p class="note" id="hint">
+        Tip: si estás en el cel, puedes bajar normal para leer todo.
+      </p>
+    </div>
+
+    <div class="footer">Hecho para Tamara, con cariño real.</div>
+  </div>
+
+<script>
+  // --- MÚSICA GENERATIVA (Sintetizador Web Audio API) ---
+  let audioCtx;
+  let isPlaying = false;
+
+  function initAudio() {
+    if (isPlaying) return; // Evitar iniciar dos veces
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+    isPlaying = true;
+    playAmbientMusic();
+  }
+
+  function playNote(freq, duration=4) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    
+    osc.type = "sine"; // Onda suave
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    
+    // Volumen fade in/out suave
+    gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+    gainNode.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 1); // Volumen bajo (0.08)
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playAmbientMusic() {
+    // Escala Pentatónica Mayor (Suave y relajante)
+    const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25]; 
+    
+    setInterval(() => {
+      if (document.hidden) return; // Pausa si cambia de pestaña
+      const note = notes[Math.floor(Math.random() * notes.length)];
+      const octave = Math.random() > 0.6 ? 0.5 : 1; // A veces baja una octava
+      playNote(note * octave, 5);
+    }, 2800); // Nota cada 2.8 segundos
+  }
+
+  // --- LÓGICA DE LA CARTA (Original) ---
+  const parts = [
+`Tamara mi Hermosa,
+
+No sé si hoy te lo han dicho… pero lo estás haciendo increíble.
+No por “aguantar”, sino por seguir siendo tú incluso cuando el día pesa.
+
+A mí me pasa algo raro contigo:
+cuando te imagino caminando por los pasillos del internado, no me da miedo la distancia…
+me da orgullo.`,
+
+`No quiero llenarte de “te amo” por costumbre, porque eso se vuelve ruido.
+Prefiero decirlo así:
+
+Te amo en lo concreto.
+En tus ojeritas cuando estás molida.
+En tu carácter cuando ya no te queda paciencia.
+En tu forma de cuidar, incluso cuando nadie te está mirando.
+
+Y sí… te extraño.
+Pero te extraño sin hacerte carga.
+Como quien espera algo bonito sin apurarlo.`,
+
+`Si hoy el mundo te habló fuerte, aquí tienes mi versión del mundo:
+
+Estoy contigo.
+No para distraerte, sino para sostenerte.
+Para recordarte que detrás de la profesional que estás construyendo,
+también está la chica que yo elijo, y que yo cuido como puedo, desde donde estoy.
+
+Cuando tengas un ratito, respira.
+Aunque sea 10 segundos.
+Piensa: “ya falta menos”.
+Y luego vuelve… que tú siempre vuelves.`,
+
+`Y si algún día dudas (por cansancio, por estrés, por todo),
+acuérdate de esto:
+
+Yo no estoy enamorado solo de “lo bonito”.
+Estoy enamorado de tu proceso.
+De tu esfuerzo.
+De tu futuro.
+Y de la paz que me da saber que, en algún lugar, existes tú.`
+  ];
+
+  const finalPromise =
+`Última promesa (solo para ti):
+
+No voy a amarte como quien insiste.
+Voy a amarte como quien elige:
+con calma, con consciencia, con ganas…
+y con la certeza de que lo nuestro no se improvisa, se construye.
+
+Si hoy te sientes lejos: no estás sola.
+Aquí tienes mi corazón, en una página…
+para que lo abras cuando te falte un poquito de aire.`;
+
+  let idx = 0;
+  let typing = false;
+  let tmr = null;
+
+  const textEl = document.getElementById("text");
+  const titleEl = document.getElementById("title");
+  const stampEl = document.getElementById("stamp");
+
+  function typeText(str, speed=18){
+    if (typing) return;
+    typing = true;
+    textEl.textContent = "";
+    let i = 0;
+
+    const step = () => {
+      textEl.textContent += str[i] ?? "";
+      i++;
+      if (i < str.length) {
+        tmr = setTimeout(step, speed);
+      } else {
+        typing = false;
+      }
+    };
+    step();
+  }
+
+  function start(){
+    initAudio(); // <--- Aquí arranca la música al darle click
+    idx = 0;
+    titleEl.textContent = "Archivo: “Cosas que no digo en 10 segundos”";
+    stampEl.textContent = "📌 “Abrir cuando estés cansadita”";
+    typeText(parts[idx]);
+  }
+
+  function next(){
+    if (typing) { 
+      clearTimeout(tmr);
+      textEl.textContent = parts[idx];
+      typing = false;
+      return;
+    }
+    idx = (idx + 1) % parts.length;
+    typeText(parts[idx]);
+    playNote(392.00, 2); // Pequeña nota al cambiar página
+  }
+
+  function replay(){
+    if (typing) return;
+    typeText(parts[idx]);
+  }
+
+  function unlock(){
+    if (typing) {
+      clearTimeout(tmr);
+      typing = false;
+    }
+    titleEl.textContent = "Sección confidencial 🔒";
+    stampEl.textContent = "📌 “Solo para ti”";
+    typeText(finalPromise, 16);
+    playNote(523.25, 4); // Nota especial al final
+  }
+
+  // Mostrar algo por defecto
+  textEl.textContent = "Toca “Leer (con música 🎵)”.";
+</script>
+
+</body>
+</html>
